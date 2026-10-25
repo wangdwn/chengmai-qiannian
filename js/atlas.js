@@ -268,6 +268,42 @@
     writeUrl();
   }
 
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function placeMetaHtml(pl) {
+    var bits = [];
+    if (pl.address) bits.push('<div class="atlas-meta-row"><span class="am-k">地址</span><span class="am-v">' + esc(pl.address) + "</span></div>");
+    if (pl.wgs84 && pl.wgs84.length === 2) {
+      bits.push('<div class="atlas-meta-row"><span class="am-k">WGS84</span><span class="am-v">' +
+        Number(pl.wgs84[1]).toFixed(5) + "°N, " + Number(pl.wgs84[0]).toFixed(5) + "°E</span></div>");
+    }
+    if (pl.coordPrecision) {
+      var precLabel = {
+        site: "遗址／建筑点",
+        area: "街区级范围",
+        "representative-mouth": "代表渠口（多口之一）",
+        "schematic-callout": "远距示意 callout（非旧城同比例）"
+      };
+      bits.push('<div class="atlas-meta-row"><span class="am-k">精度</span><span class="am-v">' +
+        esc(precLabel[pl.coordPrecision] || pl.coordPrecision) + "</span></div>");
+    }
+    if (pl.verified) {
+      bits.push('<div class="atlas-meta-row"><span class="am-k">核验</span><span class="am-v">' + esc(pl.verified) + "（Asia/Shanghai）</span></div>");
+    }
+    var src = (pl.sources || []).map(function (s) {
+      var t = esc(s.title || s.url || "来源");
+      var link = s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + t + "</a>" : t;
+      var note = s.note ? '<span class="am-src-note"> — ' + esc(s.note) + "</span>" : "";
+      return "<li>" + link + note + "</li>";
+    }).join("");
+    if (src) bits.push('<div class="atlas-sources"><span class="am-k">出处</span><ul>' + src + "</ul></div>");
+    return bits.length ? '<div class="atlas-place-meta">' + bits.join("") + "</div>" : "";
+  }
+
   function refreshCard() {
     if (!els.card || !els.cardBody || !state.place) {
       if (els.card) els.card.hidden = true;
@@ -280,14 +316,15 @@
       var era = state.data.eras[g.era] || {};
       var jump = ' data-jump="' + g.era + '"';
       return '<button type="button" class="atlas-gene"' + jump + ">" +
-        '<span class="ag-yr">' + (era.yearLabel || "") + " · " + (era.dynasty || "") + "</span>" +
-        '<span class="ag-name">' + g.name + "</span>" +
-        '<span class="ag-role">' + g.role + "</span>" +
-        '<span class="ag-note">' + g.note + "</span></button>";
+        '<span class="ag-yr">' + esc(era.yearLabel || "") + " · " + esc(era.dynasty || "") + "</span>" +
+        '<span class="ag-name">' + esc(g.name) + "</span>" +
+        '<span class="ag-role">' + esc(g.role) + "</span>" +
+        '<span class="ag-note">' + esc(g.note) + "</span></button>";
     }).join("");
     els.cardBody.innerHTML =
-      "<h4>" + pl.name + "</h4>" +
+      "<h4>" + esc(pl.name) + "</h4>" +
       '<p class="atlas-card-hint">点地溯源 · 点击某一时代可跳转时间轴</p>' +
+      placeMetaHtml(pl) +
       '<div class="atlas-gene-list">' + rows + "</div>";
     els.cardBody.querySelectorAll(".atlas-gene").forEach(function (btn) {
       btn.addEventListener("click", function () {
