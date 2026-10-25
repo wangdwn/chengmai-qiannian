@@ -159,6 +159,85 @@ tbody tr:nth-child(even){background:#fdfcfa}
 .harbor{opacity:.16;transition:opacity .5s}
 .harbor.on{opacity:1}
 
+
+/* ════════ 城廓时序图（江山时序范式 · 广州专题） ════════ */
+.atlas-panel{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,0.9fr);gap:22px;align-items:start;margin-top:8px}
+.atlas-stage{background:var(--card);border:1px solid var(--line);padding:14px;position:relative}
+.atlas-stage svg{width:100%;height:auto;display:block;background:#faf7f1}
+.atlas-wall{opacity:0;transition:opacity .45s;stroke-width:2.1;pointer-events:none}
+.atlas-wall.on{opacity:.55}
+.atlas-wall.current{opacity:1;stroke-width:2.8}
+#atlasGhost{pointer-events:none}
+.atlas-ghost-lbl{font-size:11px;fill:#a8302a;font-family:var(--sans);opacity:.85}
+.atlas-hb{opacity:.14;transition:opacity .4s;fill:#2f6b6b;font-size:11px;font-family:sans-serif}
+.atlas-hb.on{opacity:1}
+#atlasHarborPath{opacity:0;transition:opacity .4s;fill:none;stroke:#2f6b6b;stroke-width:1.3;stroke-dasharray:5 4}
+#atlasHarborPath.on{opacity:.55}
+#atlasModern{opacity:0;pointer-events:none;transition:opacity .45s}
+#atlasModern.on{opacity:1}
+.atlas-anchor circle{fill:none;stroke:#2f6b6b;stroke-width:1.6}
+.atlas-anchor .atlas-anchor-ring{stroke-dasharray:3 3;opacity:.55}
+.atlas-anchor text{font-size:11px;fill:#2f6b6b;font-family:var(--sans);font-weight:700}
+.atlas-modern-tag{font-size:12px;fill:#2f6b6b;font-family:var(--sans);font-weight:700;letter-spacing:.12em}
+.atlas-modern-hint{font-size:10.5px;fill:#9a948a;font-family:var(--sans)}
+.atlas-place{cursor:pointer}
+.atlas-place-hit{fill:transparent}
+.atlas-place-dot{fill:var(--zhu);stroke:#fff;stroke-width:1.5;transition:r .2s}
+.atlas-place-lbl{font-size:11px;fill:var(--ink2);font-family:var(--sans);pointer-events:none}
+.atlas-place:hover .atlas-place-dot,.atlas-place.active .atlas-place-dot{r:7}
+.atlas-place.active .atlas-place-lbl{fill:var(--zhu);font-weight:700}
+.atlas-place.dim{opacity:.28;pointer-events:none}
+.atlas-person-lbl{font-size:10.5px;fill:#8a6500;font-family:var(--sans)}
+.atlas-controls{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+.atlas-controls .atlas-head{font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;color:var(--zhu);font-weight:700;margin-bottom:8px}
+.atlas-controls h3{font-size:20px;margin:0 0 8px;letter-spacing:.04em;line-height:1.35}
+.atlas-controls .atlas-blurb{font-size:13.8px;color:var(--ink2);line-height:1.85;min-height:4.2em}
+.atlas-tl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.atlas-tl button,.atlas-tl .atlas-toggle{
+  font-family:var(--sans);font-size:12.5px;padding:7px 12px;border:1px solid var(--line);
+  background:#fff;cursor:pointer;color:var(--ink2);transition:.18s;border-radius:2px}
+.atlas-tl button:hover,.atlas-tl .atlas-toggle:hover{border-color:var(--dai);color:var(--dai)}
+.atlas-tl .atlas-toggle.on{background:var(--dai);color:#fff;border-color:var(--dai)}
+.atlas-tl .atlas-cur{font-family:var(--sans);font-size:13px;font-weight:700;color:var(--dai);min-width:120px}
+.atlas-scrub-wrap{position:relative;flex:1;min-width:160px;height:18px;display:flex;align-items:center}
+.atlas-scrub-wrap .track-bg{position:absolute;left:0;right:0;height:4px;background:#eae5da;border-radius:2px}
+.atlas-scrub-wrap .track-fg{position:absolute;left:0;height:4px;background:var(--dai);border-radius:2px;width:10%;pointer-events:none}
+.atlas-scrub-wrap input[type=range]{
+  position:relative;z-index:2;width:100%;margin:0;appearance:none;background:transparent;height:18px;cursor:pointer}
+.atlas-scrub-wrap input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:14px;height:14px;border-radius:50%;background:var(--zhu);border:2px solid #fff;box-shadow:0 0 0 1px var(--zhu)}
+.atlas-scrub-wrap input[type=range]::-moz-range-thumb{
+  width:14px;height:14px;border-radius:50%;background:var(--zhu);border:2px solid #fff}
+.atlas-ticks{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
+.atlas-tick{font-family:var(--sans);font-size:11px;padding:4px 8px;border:1px solid var(--line2);background:#faf8f3;color:var(--ink3);cursor:pointer;border-radius:2px}
+.atlas-tick.passed{color:var(--ink2);border-color:var(--line)}
+.atlas-tick.on{background:var(--zhu);color:#fff;border-color:var(--zhu)}
+.atlas-person-row{margin:8px 0 4px}
+.atlas-person-row select{
+  font-family:var(--sans);font-size:12.5px;padding:6px 10px;border:1px solid var(--line);background:#fff;color:var(--ink2);width:100%;max-width:280px}
+.atlas-card{margin-top:14px;border:1px solid var(--line);background:#fdfbf7;padding:14px 16px;position:relative}
+.atlas-card[hidden]{display:none!important}
+.atlas-card h4{font-size:17px;margin:0 28px 6px 0;color:var(--zhu)}
+.atlas-card-hint{font-family:var(--sans);font-size:11.5px;color:var(--ink4);margin:0 0 10px}
+.atlas-card-x{position:absolute;top:10px;right:12px;border:none;background:transparent;font-size:18px;cursor:pointer;color:var(--ink3);line-height:1}
+.atlas-gene-list{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow:auto}
+.atlas-gene{text-align:left;border:1px solid var(--line2);background:#fff;padding:10px 12px;cursor:pointer;transition:.15s;font:inherit}
+.atlas-gene:hover{border-color:var(--zhu);background:var(--zhu-l)}
+.atlas-gene .ag-yr{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:var(--zhu);font-weight:700;margin-bottom:2px}
+.atlas-gene .ag-name{display:block;font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.atlas-gene .ag-role{display:block;font-family:var(--sans);font-size:12px;color:var(--dai);margin-bottom:4px}
+.atlas-gene .ag-note{display:block;font-size:12.8px;color:var(--ink2);line-height:1.7}
+.atlas-credit{margin-top:16px;padding:12px 16px;background:#f4f0e8;border:1px solid var(--line);font-family:var(--sans);font-size:12.5px;color:var(--ink3);line-height:1.85}
+.atlas-credit a{color:var(--zhu);text-decoration:none;border-bottom:1px solid rgba(168,48,42,.35)}
+.atlas-credit a:hover{border-bottom-color:var(--zhu)}
+.atlas-legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-family:var(--sans);font-size:11.5px;color:var(--ink3);margin-top:10px;padding-top:10px;border-top:1px solid var(--line2)}
+.atlas-legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media(max-width:900px){
+  .atlas-panel{grid-template-columns:1fr}
+  .atlas-controls{order:-1}
+}
+
+
 /* ════════ 图层对比滑块 ════════ */
 .compare{background:var(--card);border:1px solid var(--line);overflow:hidden;position:relative;user-select:none}
 .compare .cv{position:relative;width:100%;aspect-ratio:16/10;background:#f3efe6;overflow:hidden}
@@ -410,6 +489,7 @@ figure.evd figcaption{font-size:12.5px;color:#6b6155;padding:10px 12px;line-heig
     <div class="brand">城脉千年<em>DIGITAL GUANGZHOU</em></div>
     <nav class="nav-links">
       <a href="#home" class="on"><b>00</b>卷首</a>
+      <a href="#atlas"><b>0A</b>城廓时序</a>
       <a href="#geo"><b>01</b>地质底本</a>
       <a href="#power"><b>02</b>权力与资本</a>
       <a href="#trade"><b>03</b>通海达邦</a>
@@ -632,6 +712,101 @@ figure.evd figcaption{font-size:12.5px;color:#6b6155;padding:10px 12px;line-heig
     </div>
   </div>
 </section>
+
+<!-- ═══════════════ 城廓时序图 · 交互范式参考江山时序 ═══════════════ -->
+<section id="atlas" class="mod">
+  <div class="mod-head">
+    <div class="mod-tag">城 廓 时 序 · INTERACTIVE ATLAS</div>
+    <h2>拖动时间轴，看广州城墙如何生长</h2>
+    <div class="en">TIMELINE SCRUB · GHOST BOUNDARY · X-RAY · TRACE PLACE</div>
+    <p class="abs">
+      在滚动叙事之外，提供一帧可拖动的城廓时序图：前相虚线对照扩缩、古今透视叠现代锚点、点地打开多时代溯源卡。
+      交互范式参考「江山时序」；内容与几何仍限于广州城脉既有叙事，城廓为示意而非测绘图。
+    </p>
+  </div>
+
+  <div class="atlas-panel">
+    <div class="atlas-stage">
+      <svg viewBox="0 0 800 580" id="atlasMap" role="img" aria-label="广州城廓时序示意">
+        <defs>
+          <linearGradient id="atlasRiver" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#c7dde3"/><stop offset="50%" stop-color="#dcecef"/><stop offset="100%" stop-color="#c7dde3"/>
+          </linearGradient>
+          <marker id="atlasArrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 z" fill="#2f6b6b"/>
+          </marker>
+        </defs>
+        <path d="M40,436 Q240,492 470,448 T790,390" stroke="url(#atlasRiver)" stroke-width="52" fill="none" stroke-linecap="round"/>
+        <path d="M40,436 Q240,492 470,448 T790,390" stroke="#b9d5dc" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+        <text x="56" y="470" font-size="15" fill="#5d8b96" font-family="sans-serif" letter-spacing="4">珠　江</text>
+        <path d="M262,150 Q330,74 404,150 Z" fill="#e6ebe2" stroke="#cfd8c8" stroke-width="1.5"/>
+        <text x="333" y="140" font-size="12" fill="#7d8c74" text-anchor="middle" font-family="sans-serif">越秀山</text>
+        <path d="M120,132 Q186,58 258,132 Z" fill="#eef0ea" stroke="#dde1d8" stroke-width="1.2"/>
+        <text x="189" y="122" font-size="11" fill="#939c8b" text-anchor="middle" font-family="sans-serif">白云余脉</text>
+        <g id="atlasWalls" fill="none"></g>
+        <g id="atlasGhost"></g>
+        <g id="atlasModern"></g>
+        <circle cx="400" cy="292" r="5.5" fill="#a8302a"/>
+        <circle cx="400" cy="292" r="12" fill="none" stroke="#a8302a" stroke-width="1" opacity=".45"/>
+        <text x="418" y="288" font-size="13" fill="#a8302a" font-family="sans-serif" font-weight="700">城心原点</text>
+        <text x="418" y="305" font-size="11" fill="#6f6a61" font-family="sans-serif">北京路—中山四路一带</text>
+        <g id="atlasHarbors"></g>
+        <path id="atlasHarborPath" marker-end="url(#atlasArrow)"/>
+        <g id="atlasPersonArc"></g>
+        <g id="atlasPlaces"></g>
+        <text x="640" y="150" font-size="12" fill="#9a948a" font-family="sans-serif">↑ 北 · 示意</text>
+      </svg>
+      <div class="atlas-legend">
+        <span><i style="background:#a8302a"></i>当前城廓</span>
+        <span><i style="background:#a8302a;outline:1px dashed #a8302a;outline-offset:1px"></i>前相虚线（ghost）</span>
+        <span><i style="background:#2f6b6b;border-radius:50%"></i>码头序列</span>
+        <span><i style="background:#2f6b6b"></i>古今透视锚点</span>
+        <span><i style="background:#a8302a;border-radius:50%"></i>点地溯源</span>
+      </div>
+    </div>
+
+    <div class="atlas-controls">
+      <div class="atlas-head">时 序 控 制</div>
+      <div class="atlas-cur" id="atlasCur">秦 · 前 214 年</div>
+      <h3 id="atlasTitle">任嚣城：负山险，阻南海</h3>
+      <p class="atlas-blurb" id="atlasBlurb">加载时序数据…</p>
+
+      <div class="atlas-tl">
+        <button type="button" id="atlasPrev" aria-label="上一时代">◀</button>
+        <button type="button" id="atlasPlay">▶ 播放</button>
+        <button type="button" id="atlasNext" aria-label="下一时代">▶</button>
+        <button type="button" class="atlas-toggle" id="atlasXray" aria-pressed="false">古今透视</button>
+        <div class="atlas-scrub-wrap" title="拖动切换时代">
+          <div class="track-bg"></div>
+          <div class="track-fg" id="atlasTrackFill"></div>
+          <input type="range" id="atlasScrub" min="0" max="9" value="0" step="1" aria-label="时代滑块"/>
+        </div>
+      </div>
+      <div class="atlas-ticks" id="atlasTicks"></div>
+      <div class="atlas-person-row">
+        <select id="atlasPerson" aria-label="人物路线"></select>
+      </div>
+
+      <div class="atlas-card" id="atlasCard" hidden>
+        <button type="button" class="atlas-card-x" id="atlasCardClose" aria-label="关闭">×</button>
+        <div id="atlasCardBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="atlas-credit">
+    <b>交互范式参考</b>：
+    <a href="https://github.com/DeanChensj/jiangshan-map" target="_blank" rel="noopener">江山时序 · GitHub</a>
+    ·
+    <a href="https://deanchen.me/jiangshan-map/" target="_blank" rel="noopener">在线演示</a>
+    ·
+    <a href="https://x.com/GitHub_Daily/status/2114144941094097145" target="_blank" rel="noopener">GitHub Daily 介绍</a>
+    <br>
+    本站为<strong>广州城脉专题</strong>，自行重实现时间轴拖动／前相虚线／古今透视／点地溯源等交互逻辑，<strong>非该项目分叉</strong>；疆域与城廓均为示意，非测绘图。
+    深链示例：<code>?era=song&amp;place=fanfang#atlas</code>　·　<code>?year=1757&amp;xray=1#atlas</code>
+  </div>
+</section>
+
 
 <!-- ═══════════════ 模块一 ═══════════════ -->
 <section id="geo" class="mod">
@@ -1912,7 +2087,7 @@ if(document.readyState==="complete")init();else window.addEventListener("load",i
 </section>
 
 <!-- ═══════════════ 历代舆图 · 广东岭南谱系 ═══════════════ -->
-<section id="atlas" class="mod">
+<section id="lingnanAtlas" class="mod">
   <div class="mod-head">
     <div class="mod-tag">历 代 舆 图 · HISTORICAL ATLAS</div>
     <h2>历代舆图谱系 · 广东岭南</h2>
@@ -2242,9 +2417,10 @@ if(document.readyState==="complete")init();else window.addEventListener("load",i
 <h3 class="evd-h" style="margin-top:34px">古图通鉴 · 真影对照（公有领域古地图 + 卫星叠合）</h3><p class="abs" style="margin:6px 0 4px"><b>馆藏图集</b>：《广州历史地图精粹》（中国第一历史档案馆、广州市档案局、广州市越秀区人民政府编，2003）全书收清康熙二十四年至 1949 年历史地图 97 幅，为本站空间复原的重要参照。本站已自该书本第 68、70、81、89、93 等图版提取晚清至民国图幅，逐一配题入库；原书为图版影印、无文字层，其余图版详目仍须结合纸本查阅。下方通鉴共收 70 幅公有领域高清古地图真影、6 帧卫星影像叠合图与 1 幅 CORONA 解密卫星影像（1971），以及《泰晤士世界历史地图集》（1982 三联中译本）世界坐标图版 5 幅，皆可点击放大，供对照研读。</p><p class="abs" style="margin:10px 0 0;font-size:12.6px;color:#8a857c"><b>信源与许可</b>：欧美及日本各图取自公共文化机构数字典藏，标注为公有领域（Public Domain）或 CC BY-NC-SA 等开放许可，原作者署名与馆藏号见图下注记；《广州历史地图精粹》各图为中国第一历史档案馆、广州市档案馆等馆藏原图的影印图版，原图年代均已属公有领域，此处仅作研究对照之用，正式引用请核对纸本与原藏机构授权。另有一批图幅来自用户提供素材，其中《六脉渠图》《广州市土地分区使用图》等图面题名可直读，而部分清初舆图与城景图的题名、年代、作者尚无可核馆藏著录，已在各图注中标为「待核」，不作确证使用。</p><div id="mapGallery" class="gal"></div></section>
 
 <footer class="foot">
-  <b>数字广州 · 城脉千年</b>　数字人文交互平台 v1.8　|　2026 年 9 月<br>
+  <b>数字广州 · 城脉千年</b>　数字人文交互平台 v1.9　|　2026 年 10 月<br>
   本平台为广州营城智慧的数字人文呈现，史料采自公开方志、古地图与学术文献；引文以「文献载明／外部考据／学术推演」分级标注，古图真影另注来源。<br>
   方法论：历史唯物主义与辩证唯物主义、历史地理学、城市地质学与经济地理学复合范式。<br>
+  城廓时序交互范式参考 <a href="https://github.com/DeanChensj/jiangshan-map" style="color:var(--zhu)">江山时序</a>（<a href="https://deanchen.me/jiangshan-map/" style="color:var(--zhu)">演示</a>）；本站非其分叉，几何为示意。<br>
   信源标注：<span class="tag t-ok">✓ 文献载明</span> 所据文献直接载明　<span class="tag t-warn">▲ 外部考据</span> 所据文献未载、经外部权威源核实　<span class="tag t-ext">＋ 学术推演</span> 本站推演或另行征引　<span class="tag t-err">✕ 已订正</span> 与史实冲突项之订正记录　<span class="tag t-img">◉ 古图真影</span> 古地图／卫星影像原始图证。<br>
   免责说明：本站所有古地图、城廓范围为<b>示意性复原</b>，用于呈现空间演变关系，非精确测绘边界，不作为权属或工程依据。
 </footer>
@@ -2264,7 +2440,7 @@ window.addEventListener('scroll',onScroll,{passive:true});
 onScroll();
 
 /* ── 导航高亮 ── */
-var secs=['home','geo','power','trade','modern','future','co','archive'];
+var secs=['home','atlas','geo','power','trade','modern','future','liuMai','co','archive'];
 var links={};
 document.querySelectorAll('.nav-links a').forEach(function(a){
   links[a.getAttribute('href').slice(1)]=a;
@@ -2843,5 +3019,6 @@ window.gzmDrawCard();
 
 })();
 </script>
+<script src="./js/atlas.js" defer></script>
 </body>
 </html>
