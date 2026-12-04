@@ -489,6 +489,57 @@ figure.evd figcaption{font-size:12.5px;color:#6b6155;padding:10px 12px;line-heig
 .design-reveal{opacity:0;transform:translateY(26px)}
 @media(max-width:640px){.hero{padding:70px 20px 50px}.chain .arw{transform:rotate(90deg)}}
 </style>
+<style id="v2-design">
+:root{--ink:#17303c;--paper:#f7f3ea;--card:#fffdf8;--zhu:#b3392e;--teal:#17617a;--gold:#c39a4a}
+html{scroll-behavior:smooth} body{background:var(--paper)!important;color:var(--ink);font-size:17px;line-height:1.85}
+.wrap{max-width:none!important;padding:0!important;margin:0!important}
+header.nav{position:sticky;top:0;z-index:60;background:rgba(255,253,248,.88)!important;backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(23,48,60,.10);border:none!important}
+.nav-in{max-width:1240px;margin:auto;padding:12px 24px!important}
+.nav-links a{border-radius:999px;padding:6px 12px} .nav-links a.on,.nav-links a:hover{background:var(--teal);color:#fff!important}
+section.mod,section.hero{padding:0 24px 96px!important;border:none!important;scroll-margin-top:76px}
+section.mod:nth-of-type(even){background:linear-gradient(180deg,#f1ead9,#f7f3ea)}
+section.mod>*{max-width:1180px;margin-left:auto;margin-right:auto}
+section.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;color:#fff;
+ background-image:linear-gradient(180deg,rgba(10,34,48,.25),rgba(10,34,48,.55) 70%,rgba(10,34,48,.78)),url(./assets/design-v2-01.webp);
+ background-size:cover;background-position:center;text-align:center;padding:120px 24px!important}
+.hero h1{font-size:clamp(56px,9vw,118px)!important;letter-spacing:.14em;color:#fff!important;text-shadow:0 4px 34px rgba(0,0,0,.35)}
+.hero .sub,.hero .kicker{color:#ffe9bd!important} .hero .desc{max-width:860px;margin:28px auto;color:#fff!important;font-size:19px}
+.hero .big3{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;max-width:980px;margin:34px auto 0}
+.hero .big3>div{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:22px 34px;min-width:220px}
+.hero .big3 .n{color:#fff!important;font-size:52px} .hero .big3 .l{color:#ffe9bd!important}
+.mod-head{max-width:none!important;width:100vw;margin:0 calc(50% - 50vw) 56px!important;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;
+ padding:72px max(24px,calc((100vw - 1180px)/2)) 48px;background-size:cover;background-position:center;color:#fff}
+#scroll .mod-head{background-image:linear-gradient(100deg,rgba(12,38,52,.82) 0%,rgba(12,38,52,.45) 55%,rgba(12,38,52,.08) 100%),url(./assets/design-v2-02.webp);}
+#atlas .mod-head{background-image:linear-gradient(100deg,rgba(12,38,52,.82) 0%,rgba(12,38,52,.45) 55%,rgba(12,38,52,.08) 100%),url(./assets/design-v2-03.webp);}
+#geo .mod-head{background-image:linear-gradient(100deg,rgba(12,38,52,.82) 0%,rgba(12,38,52,.45) 55%,rgba(12,38,52,.08) 100%),url(./assets/design-v2-04.webp);}
+#power .mod-head{background-image:linear-gradient(100deg,rgba(12,38,52,.82) 0%,rgba(12,38,52,.45) 55%,rgba(12,38,52,.08) 100%),url(./assets/design-v2-05.webp);}
+#trade .mod-head{background-image:linear-gradient(100deg,rgba(12,38,52,.82) 0%,rgba(12,38,52,.45) 55%,rgba(12,38,52,.08) 100%),url(./assets/design-v2-02.webp);}
+#modern .mod-head{background-image:linear-gradient(100deg,rgba(12,38,52,.82) 0%,rgba(12,38,52,.45) 55%,rgba(12,38,52,.08) 100%),url(./assets/design-v2-03.webp);}
+#future .mod-head{background-image:linear-gradient(100deg,rgba(12,38,52,.82) 0%,rgba(12,38,52,.45) 55%,rgba(12,38,52,.08) 100%),url(./assets/design-v2-06.webp);}
+#liuMai .mod-head{background-image:linear-gradient(100deg,rgba(12,38,52,.82) 0%,rgba(12,38,52,.45) 55%,rgba(12,38,52,.08) 100%),url(./assets/design-v2-01.webp);}
+#co .mod-head{background-image:linear-gradient(100deg,rgba(12,38,52,.82) 0%,rgba(12,38,52,.45) 55%,rgba(12,38,52,.08) 100%),url(./assets/design-v2-04.webp);}
+#lingnanAtlas .mod-head{background-image:linear-gradient(100deg,rgba(12,38,52,.82) 0%,rgba(12,38,52,.45) 55%,rgba(12,38,52,.08) 100%),url(./assets/design-v2-05.webp);}
+#archive .mod-head{background-image:linear-gradient(100deg,rgba(12,38,52,.82) 0%,rgba(12,38,52,.45) 55%,rgba(12,38,52,.08) 100%),url(./assets/design-v2-03.webp);}
+.mod-tag{color:#ffd98f!important;letter-spacing:.35em;font-size:13px}
+.mod-head h2{color:#fff!important;font-size:clamp(34px,5vw,58px)!important;line-height:1.25;margin:12px 0 8px;text-shadow:0 3px 24px rgba(0,0,0,.4)}
+.mod-head .en{color:rgba(255,255,255,.88)!important;font-size:17px}
+h3{font-size:27px!important;line-height:1.45;margin:64px 0 20px!important;padding-left:16px;border-left:5px solid var(--zhu);color:var(--ink)!important}
+h4{font-size:20px} p{max-width:78ch}
+.card,.arch-card,.evd-block,.step,.node{background:var(--card)!important;border:1px solid rgba(23,48,60,.08)!important;border-radius:20px!important;
+ box-shadow:0 14px 38px rgba(23,48,60,.09);padding:26px 28px!important}
+.grid,.g2,.g3{gap:22px!important}
+img{border-radius:16px;max-width:100%;height:auto;object-fit:cover}
+figure img,.arch-card img{width:100%}
+.tag{border-radius:999px!important;padding:2px 10px!important}
+.tab{border-radius:999px!important;padding:8px 18px!important} .tab.on{background:var(--teal)!important;color:#fff!important}
+table{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 12px 32px rgba(23,48,60,.08)}
+footer.foot{max-width:none!important;width:100vw;margin:0 calc(50% - 50vw);padding:90px max(24px,calc((100vw - 980px)/2))!important;color:#fff!important;
+ background-image:linear-gradient(180deg,rgba(10,34,48,.55),rgba(10,34,48,.88)),url(./assets/design-v2-03.webp);background-size:cover;background-position:center;line-height:2}
+footer.foot a{color:#ffd98f!important}
+.v2-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.v2-reveal.in{opacity:1;transform:none}
+@media(max-width:760px){.mod-head{min-height:260px;padding-top:56px} section.mod{padding:0 16px 64px!important} .hero .big3>div{min-width:150px;padding:16px}}
+</style>
 </head>
 <body>
 <!-- 站点矩阵共用顶栏（chrome，非目录卡片）· markup 依 design-system/nav.css 约定 -->
@@ -3068,6 +3119,17 @@ window.gzmDrawCard();
  }}catch(e){}
  try{ if(window.lucide) lucide.createIcons(); }catch(e){}
 })();
+</script>
+<script>
+(function(){try{
+ if(window.Lenis){var lenis=new Lenis({duration:1.1});function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
+ if(window.lucide)lucide.createIcons();
+ var els=document.querySelectorAll('.mod-head,.card,.arch-card,.evd-block,h3');
+ els.forEach(function(e){e.classList.add('v2-reveal')});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+ els.forEach(function(e){io.observe(e)});
+ setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},3500);
+}catch(err){document.querySelectorAll('.v2-reveal').forEach(function(e){e.classList.add('in')})}})();
 </script>
 </body>
 </html>
