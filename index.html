@@ -473,6 +473,22 @@ figure.evd figcaption{font-size:12.5px;color:#6b6155;padding:10px 12px;line-heig
 .cg-prev canvas{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 3px 14px rgba(60,40,20,.1)}
 @media(max-width:900px){.co-wrap,.cardgen{grid-template-columns:1fr}.co-list{max-height:none}}
 </style>
+
+<!-- 设计更新 2026-12：只改设计风格，不动内容 -->
+<style id="design-2026">
+.hero{width:100vw;margin-left:calc(50% - 50vw);padding:110px 34px 70px;color:#fff;
+ background:linear-gradient(180deg,rgba(10,35,55,.18),rgba(10,35,55,.42) 55%,rgba(247,244,238,1) 100%),url("./assets/design-hero.webp") center/cover no-repeat}
+.hero .kicker{color:#ffe9c9}.hero h1{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero .sub{color:#fff}.hero .desc{color:#f4f7f9;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.big3 .n{color:#fff}.big3 .n i,.big3 .l{color:#eef3f6}.big3 div{border-right-color:rgba(255,255,255,.35)}
+.chain .node{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border:none;border-radius:14px;box-shadow:0 10px 30px rgba(20,40,60,.16);text-align:left}
+.chain .arw{color:#fff}
+.worldcities{border:none;border-radius:16px;box-shadow:0 12px 36px rgba(20,40,60,.12)}
+.card{border-radius:14px;box-shadow:0 6px 22px rgba(20,40,60,.07)}
+#ageChart{width:100%;height:280px}
+.design-reveal{opacity:0;transform:translateY(26px)}
+@media(max-width:640px){.hero{padding:70px 20px 50px}.chain .arw{transform:rotate(90deg)}}
+</style>
 </head>
 <body>
 <!-- 站点矩阵共用顶栏（chrome，非目录卡片）· markup 依 design-system/nav.css 约定 -->
@@ -3029,5 +3045,29 @@ window.gzmDrawCard();
 })();
 </script>
 <script src="./js/atlas.js" defer></script>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+(function(){
+ try{ if(window.Lenis){var lenis=new Lenis({smoothWheel:true});function raf(t){lenis.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);} }catch(e){}
+ try{ if(window.echarts){var wc=document.querySelector(".worldcities");
+   if(wc){var d=document.createElement("div");d.id="ageChart";wc.appendChild(d);
+   var rows=[].slice.call(wc.querySelectorAll(".wc-row"));
+   var data=rows.map(function(r){return{name:r.querySelector(".wc-name").childNodes[0].textContent.trim(),value:parseInt(r.querySelector(".wc-bar b").textContent,10)}}).reverse();
+   rows.forEach(function(r){r.style.display="none"});
+   echarts.init(d).setOption({grid:{left:110,right:70,top:10,bottom:10},xAxis:{type:"value",show:false},yAxis:{type:"category",data:data.map(function(x){return x.name}),axisLine:{show:false},axisTick:{show:false}},
+    series:[{type:"bar",data:data.map(function(x){return{value:x.value,itemStyle:{color:x.name.indexOf("广州")>-1?"#a8302a":"#9aa8a8",borderRadius:4}}}),label:{show:true,position:"right",formatter:"{c} 年"}}]});
+ }}}catch(e){}
+ try{ if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+   gsap.utils.toArray(".mod-head,.card,.chain .node,.worldcities").forEach(function(el){el.classList.add("design-reveal");
+     gsap.to(el,{opacity:1,y:0,duration:.8,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 88%"}});});
+ }}catch(e){}
+ try{ if(window.lucide) lucide.createIcons(); }catch(e){}
+})();
+</script>
 </body>
 </html>
