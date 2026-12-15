@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "revision": "42fa85b9c46cdac5ce9789e0487d010e09991bc5",
   "references": [
     {
@@ -9,8 +9,11 @@
       "year": null,
       "type": "论文",
       "section": "pre",
-      "topic": "六脉",
-      "status": "已核母本"
+      "topic": "六脉 山脉 水脉 村脉 文脉 商脉 精脉",
+      "status": "已核母本",
+      "aliases": [
+        "地脉"
+      ]
     },
     {
       "id": "G01",
@@ -19,8 +22,11 @@
       "year": 2008,
       "type": "专著",
       "section": "s1",
-      "topic": "地脉",
-      "status": "待核原件"
+      "topic": "山脉",
+      "status": "待核原件",
+      "aliases": [
+        "地脉"
+      ]
     },
     {
       "id": "G02",
@@ -58,12 +64,15 @@
       "year": 2011,
       "title": "Recommendation on the Historic Urban Landscape, including a glossary of definitions",
       "type": "建议书",
-      "topic": "地脉 水脉 文脉 精脉",
+      "topic": "山脉 水脉 文脉 精脉",
       "url": "https://www.unesco.org/en/legal-affairs/recommendation-historic-urban-landscape-including-glossary-definitions",
       "locator": "第8—10段",
       "note": "自然条件与社会实践均在历史城市景观的范围内。六脉研究还需解释用地决策如何改变。",
       "status": "已核原文",
-      "checked": "2026-12-15"
+      "checked": "2026-12-15",
+      "aliases": [
+        "地脉"
+      ]
     },
     {
       "id": "B07",
@@ -84,12 +93,15 @@
       "year": 2019,
       "title": "Urban spatial order: street network orientation, configuration, and entropy",
       "type": "期刊",
-      "topic": "地脉 水脉 路网",
+      "topic": "山脉 水脉 路网",
       "url": "https://link.springer.com/article/10.1007/s41109-019-0189-1",
       "locator": "Applied Network Science 4, 67 · 摘要 · DOI 10.1007/s41109-019-0189-1",
       "note": "路网方向、迂回度和连通性可分别测量。公共通行权仍需核实。",
       "status": "已核摘要",
-      "checked": "2026-12-15"
+      "checked": "2026-12-15",
+      "aliases": [
+        "地脉"
+      ]
     },
     {
       "id": "F26",
