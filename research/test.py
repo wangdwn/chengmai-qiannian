@@ -47,6 +47,14 @@ with sync_playwright() as p:
         assert page.locator('details').count()==6
         for link in page.locator('details a').all():
             assert 'id="'+link.get_attribute('href').split('#')[1]+'"' in article
+        assert '山脉为骨' in page.inner_text('.hero')
+        assert page.locator('summary').first.inner_text().startswith('山脉')
+        assert '地脉' in page.inner_text('#theory')
+        def topics(term):
+            page.fill('[type=search]',term)
+            return page.locator('#results article a').all_text_contents()
+        current = topics('山脉')
+        assert len(current) >= 4 and current == topics('地脉')
         page.fill('[type=search]','王德文')
         assert page.locator('#results article').count()==1
         page.select_option('#library select','待核原件')
