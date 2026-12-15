@@ -45,3 +45,31 @@ svg{opacity:.35;width:100%;right:-30%}
 .hero p,summary{font-size:16px}
 #charts label{gap:4px}
 }
+
+#economy{background:#0a4243;color:#fff;padding:5%;margin:18px 0}
+#economy a,#economy small{color:#ffda9e}
+#economy select{color:#183938;margin-bottom:22px}
+#economy strong{float:right}
+.track{position:relative;background:linear-gradient(90deg,#ffffff12 49.8%,white 50%,#ffffff12 50.2%);height:14px;margin:4px 0 17px}
+.track span{position:absolute;top:2px;height:10px;background:#88d6c4}
+#results article{overflow-wrap:anywhere}
+@media(max-width:420px){header a{font-size:14px}}
+.desk{max-width:1040px;padding-bottom:60px}
+.desk h1{font-size:clamp(30px,5vw,52px)}
+.desk small{color:#906034}
+.desk .metrics{background:#064344;color:white;display:flex;justify-content:space-around;padding:20px 0;margin:20px 0 32px}
+.metrics strong{font-size:26px;display:block}
+.desk .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:5%}
+.desk select,.desk textarea{width:100%}
+.desk textarea{padding:1em;font:inherit;color:inherit;border:1px solid #799690}
+.desk button{padding:7px 12px;margin-right:4px}
+.desk button:disabled{opacity:.5;cursor:default}
+.desk #notice{color:#954120;min-height:2em}
+.desk #source{overflow-wrap:anywhere}
+.desk #history{max-height:16em;overflow:auto}
+.desk h2{font-size:24px}
+@media(max-width:700px){
+.desk .columns{display:block}
+.desk .metrics{font-size:13px}
+.metrics strong{font-size:21px}
+}

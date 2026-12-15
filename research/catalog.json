@@ -1,18 +1,201 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "revision": "42fa85b9c46cdac5ce9789e0487d010e09991bc5",
   "references": [
-    {"id":"W01","title":"把脉城市 有机更新 —— 广州城市脉络与用地改革的六脉观察","author":"王德文","year":null,"type":"论文","section":"pre","topic":"六脉","status":"已核母本"},
-    {"id":"G01","title":"广州市地质遗迹研究","author":null,"year":2008,"type":"专著","section":"s1","topic":"地脉","status":"待核原件"},
-    {"id":"G02","title":"广州古城水系与城市发展关系研究","author":null,"year":2016,"type":"专著","section":"s2","topic":"水脉","status":"待核原件"},
-    {"id":"P01","title":"广州市城中村改造条例","author":null,"year":null,"type":"法规","section":"s3","topic":"村脉","status":"待核原件"},
-    {"id":"P02","title":"关于在城乡建设中加强历史文化保护传承的意见","author":"中共中央办公厅、国务院办公厅","year":2021,"type":"政策","section":"s4","topic":"文脉","status":"待核原件"}
+    {
+      "id": "W01",
+      "title": "把脉城市 有机更新 —— 广州城市脉络与用地改革的六脉观察",
+      "author": "王德文",
+      "year": null,
+      "type": "论文",
+      "section": "pre",
+      "topic": "六脉",
+      "status": "已核母本"
+    },
+    {
+      "id": "G01",
+      "title": "广州市地质遗迹研究",
+      "author": null,
+      "year": 2008,
+      "type": "专著",
+      "section": "s1",
+      "topic": "地脉",
+      "status": "待核原件"
+    },
+    {
+      "id": "G02",
+      "title": "广州古城水系与城市发展关系研究",
+      "author": null,
+      "year": 2016,
+      "type": "专著",
+      "section": "s2",
+      "topic": "水脉",
+      "status": "待核原件"
+    },
+    {
+      "id": "P01",
+      "title": "广州市城中村改造条例",
+      "author": null,
+      "year": null,
+      "type": "法规",
+      "section": "s3",
+      "topic": "村脉",
+      "status": "待核原件"
+    },
+    {
+      "id": "P02",
+      "title": "关于在城乡建设中加强历史文化保护传承的意见",
+      "author": "中共中央办公厅、国务院办公厅",
+      "year": 2021,
+      "type": "政策",
+      "section": "s4",
+      "topic": "文脉",
+      "status": "待核原件"
+    },
+    {
+      "id": "U11",
+      "author": "UNESCO",
+      "year": 2011,
+      "title": "Recommendation on the Historic Urban Landscape, including a glossary of definitions",
+      "type": "建议书",
+      "topic": "地脉 水脉 文脉 精脉",
+      "url": "https://www.unesco.org/en/legal-affairs/recommendation-historic-urban-landscape-including-glossary-definitions",
+      "locator": "第8—10段",
+      "note": "自然条件与社会实践均在历史城市景观的范围内。六脉研究还需解释用地决策如何改变。",
+      "status": "已核原文",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "B07",
+      "author": "Bettencourt L M A, Lobo J, Helbing D, Kühnert C, West G B",
+      "year": 2007,
+      "title": "Growth, innovation, scaling, and the pace of life in cities",
+      "type": "期刊",
+      "topic": "商脉 城市标度",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1852329/",
+      "locator": "PNAS 104(17), 7301–7306 · 摘要 · DOI 10.1073/pnas.0610172104",
+      "note": "跨城市标度研究提示规模影响数量比较，不能把跨城指数直接用于街段。",
+      "status": "已核摘要",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "B19",
+      "author": "Boeing G",
+      "year": 2019,
+      "title": "Urban spatial order: street network orientation, configuration, and entropy",
+      "type": "期刊",
+      "topic": "地脉 水脉 路网",
+      "url": "https://link.springer.com/article/10.1007/s41109-019-0189-1",
+      "locator": "Applied Network Science 4, 67 · 摘要 · DOI 10.1007/s41109-019-0189-1",
+      "note": "路网方向、迂回度和连通性可分别测量。公共通行权仍需核实。",
+      "status": "已核摘要",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "F26",
+      "author": "方梓婷、周洋、李秋萍、肖瑞、胥文轶",
+      "year": 2026,
+      "title": "探索临街商铺密度对城市活力的影响——以广州市为例",
+      "type": "期刊",
+      "topic": "商脉 广州",
+      "url": "https://www.rddl.com.cn/CN/10.13284/j.cnki.rddl.20260327",
+      "locator": "热带地理 46(11), 2100–2115 · 题录及当期摘要 · DOI 10.13284/j.cnki.rddl.20260327",
+      "note": "广州临街商铺密度与活力的关系随时段和功能区变化。商铺与法人单位不能互换。",
+      "status": "已核摘要",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "W26",
+      "author": "中国城市规划网",
+      "year": 2026,
+      "title": "伍江：面对城市有机更新转型的规划应对",
+      "type": "会议报道",
+      "topic": "有机更新",
+      "url": "https://www.planning.org.cn/news/view?id=19326",
+      "locator": "2026-12-14 · 伍江报告开篇",
+      "note": "以小规模渐进更新为对照，研究哪些用地条件能支持持续使用。会议报道仅作观点来源。",
+      "status": "已核原文",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "H20",
+      "author": "海珠区统计局",
+      "year": 2021,
+      "title": "海珠区第七次全国人口普查数据解读",
+      "type": "统计解读",
+      "topic": "海珠 人口",
+      "url": "https://www.haizhu.gov.cn/zwgk/sjfb/tjgb/content/post_7329490.html",
+      "locator": "第一、三节 · 2010、2020年",
+      "note": "全区常住人口与琶洲街道人口占比提供选点背景，无法推出滨水使用频率。",
+      "status": "已核原文",
+      "checked": "2026-12-15"
+    },
+    {
+      "id": "H23",
+      "author": "海珠区统计局",
+      "year": 2025,
+      "title": "海珠区第五次全国经济普查公报解读",
+      "type": "统计解读",
+      "topic": "海珠 商脉",
+      "url": "https://www.haizhu.gov.cn/zwgk/sjfb/tjgb/content/post_10349312.html",
+      "locator": "第一、二节 · 2018年末至2023年末",
+      "note": "法人单位与从业人员可分别统计。未提供具体更新地块面积和岸段流量。",
+      "status": "已核原文",
+      "checked": "2026-12-15"
+    }
   ],
   "datasets": [
     {
-      "id":"GZ-GEO","title":"广州地貌主轴沿线地质遗迹区","source":"W01","section":"s1","locator":"图 1","period":null,
-      "definition":"按保护级别统计遗迹区，区别于遗迹点。仅核对母本图示，调查基期未确认，未复核主管部门名录。","unit":"区",
-      "rows":[{"level":"国家级","count":2},{"level":"省级","count":7},{"level":"市级","count":45}]
+      "id": "GZ-GEO",
+      "title": "广州地貌主轴沿线地质遗迹区",
+      "source": "W01",
+      "section": "s1",
+      "locator": "图 1",
+      "period": null,
+      "definition": "按保护级别统计遗迹区，区别于遗迹点。仅核对母本图示，调查基期未确认，未复核主管部门名录。",
+      "unit": "区",
+      "rows": [
+        {
+          "level": "国家级",
+          "count": 2
+        },
+        {
+          "level": "省级",
+          "count": 7
+        },
+        {
+          "level": "市级",
+          "count": 45
+        }
+      ]
     }
-  ]
+  ],
+  "haizhu": {
+    "source": "H23",
+    "area": "广州市海珠区",
+    "period": "2018年末至2023年末",
+    "rows": [
+      {
+        "sector": "二、三产业合计",
+        "units": 7.04,
+        "workers": 82.25,
+        "unitGrowth": 28.1,
+        "workerGrowth": 20.4
+      },
+      {
+        "sector": "第二产业",
+        "units": 0.45,
+        "workers": 11.04,
+        "unitGrowth": -23,
+        "workerGrowth": -10.4
+      },
+      {
+        "sector": "第三产业",
+        "units": 6.59,
+        "workers": 71.21,
+        "unitGrowth": 34.1,
+        "workerGrowth": 27.2
+      }
+    ]
+  }
 }
