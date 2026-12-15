@@ -42,7 +42,7 @@ chapters.forEach(([name,title,summary],i) => {
   item.open = !i
 })
 
-function render({references,datasets,version,revision}) {
+function render({references,datasets,version,revision,haizhu}) {
   const source = section => '../liuMai.html#' + section
   const query = $('input[type=search]')
   const status = $('select')
@@ -53,10 +53,14 @@ function render({references,datasets,version,revision}) {
       if (status.value && ref.status !== status.value) continue
       if (!terms.every(t => Object.values(ref).join(' ').toLowerCase().includes(t))) continue
       const row = add($('#results'),'article','')
-      add(row,'a',ref.title + ' ↗',source(ref.section))
+      add(row,'a',ref.title + ' ↗',ref.url || source(ref.section))
       add(row,'div',[ref.id,ref.author,ref.year,ref.type,ref.topic,ref.status].filter(Boolean).join(' · '))
+      if (ref.note) {
+        add(row,'p',ref.note)
+        add(row,'div',ref.locator+' · 核对日 '+ref.checked)
+      }
     }
-    $('#count').textContent = $('#results').childElementCount + ' 条记录 · 链接指向母本对应章节'
+    $('#count').textContent = $('#results').childElementCount + ' 条记录 · 点击题名查阅母本或外部来源'
   }
   query.oninput = status.onchange = search
   search()
@@ -81,6 +85,36 @@ function render({references,datasets,version,revision}) {
     draw(false)
     add(panel,'p',data.definition)
     add(panel,'a',data.source+' · '+data.locator+' ↗',source(data.section))
+  }
+  if (haizhu) {
+    const box = $('#economy')
+    add(box,'small','HAIZHU  /  '+haizhu.period)
+    add(box,'h3','法人单位与从业人员怎样变化？')
+    const sectors = add(box,'select','')
+    sectors.setAttribute('aria-label','海珠区产业范围')
+    for (const row of haizhu.rows) add(sectors,'option',row.sector)
+    const figures = add(box,'div','')
+    figures.setAttribute('aria-live','polite')
+    function compare() {
+      figures.replaceChildren()
+      const r = haizhu.rows[sectors.selectedIndex]
+      const rate = 100 * (r.workerGrowth-r.unitGrowth)/(100+r.unitGrowth)
+      for (const [title,value] of [['法人单位数',r.unitGrowth],['从业人员数',r.workerGrowth],['平均每单位从业人数',rate.toFixed(2)]]) {
+        const line = add(figures,'div',title)
+        add(line,'strong',(value>0?'+':'')+value+'%')
+        const track = add(line,'div','')
+        track.className = 'track'
+        const bar = add(track,'span','')
+        bar.style.width = Math.abs(value)*1.25+'%'
+        bar.style.left = 50+Math.min(value,0)*1.25+'%'
+        if (value<0) bar.style.background = '#ffbd83'
+      }
+      add(figures,'p','2023 年末 · '+r.units.toFixed(2)+' 万个法人单位，'+r.workers.toFixed(2)+' 万名从业人员。')
+    }
+    sectors.onchange = compare
+    compare()
+    add(box,'p','中线为零，左右各为 40%。平均人数变化按两项增长倍数相除后减一估算。区级数据无法反映具体地块的就业密度。')
+    add(box,'a','海珠区统计局 · 第五次全国经济普查公报解读 ↗',references.find(x=>x.id===haizhu.source).url)
   }
   $('#version').textContent = '目录 v'+version+' · '
   add($('#version'),'a','母本快照 ↗','https://github.com/wangdwn/chengmai-qiannian/blob/'+revision+'/liuMai.html')

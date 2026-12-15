@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究工作台 · 六脉城市研究院</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap"><a href="./">← 六脉城市研究院</a><a href="./#library">文献数据库 ↗</a></div></header>
+<main class="wrap desk">
+<small>RESEARCH NOTEBOOK　 /　 02</small>
+<h1>研究工作台</h1>
+<p>在本机整理写作进度与证据。保存版本后记录留在此浏览器，同源页面可访问。请勿填写敏感信息或未公开全文，换设备或清理浏览器前请导出备份。</p>
+<p id="load" role="status">正在载入目录…</p>
+<div id="board" hidden>
+<div class="metrics">
+<div><strong id="papers"></strong>论文阶段完成</div>
+<div><strong id="books"></strong>专著章节完成</div>
+<div><strong id="sources"></strong>资料复核完成</div>
+</div>
+<div class="columns">
+<div>
+<label>项目<select id="kind"><option>论文 01 · 城市六脉理论</option><option>专著 · 城市六脉论</option><option>文献与数据复核</option></select></label>
+<label>条目<select id="item"></select></label>
+<h3>资料备份</h3>
+<button id="export">导出全部已存版本</button>
+<details><summary>从文件恢复</summary>
+<p>导入将替换本机工作台的所有版本，建议先导出。仅接受从此工作台导出的 JSON。</p>
+<input id="file" type="file" aria-label="选择工作台备份" accept=".json">
+<button id="import">导入并替换</button>
+</details>
+</div>
+<div>
+<h2 id="title"></h2>
+<p id="question"></p><p id="source"></p>
+<label>个人进度<select id="state"><option>未开始</option><option>进行中</option><option>待复核</option><option>已完成</option></select></label>
+<label>研究笔记与修订说明<textarea id="note" maxlength="20000" rows="7" placeholder="记录观点、出处、原文位置、反证或下一步。个人进度不会更改公开核验状态。"></textarea></label>
+<button id="save">保存新版本</button><button id="reset">撤销未存修改</button>
+<p id="notice" role="status"></p>
+<h3>版本记录</h3><div id="history"></div>
+</div></div></div>
+</main>
+<script src="desk.js"></script>
+</html>
