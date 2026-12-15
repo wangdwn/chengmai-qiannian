@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "revision": "42fa85b9c46cdac5ce9789e0487d010e09991bc5",
+  "references": [
+    {"id":"W01","title":"把脉城市 有机更新 —— 广州城市脉络与用地改革的六脉观察","author":"王德文","year":null,"type":"论文","section":"pre","topic":"六脉","status":"已核母本"},
+    {"id":"G01","title":"广州市地质遗迹研究","author":null,"year":2008,"type":"专著","section":"s1","topic":"地脉","status":"待核原件"},
+    {"id":"G02","title":"广州古城水系与城市发展关系研究","author":null,"year":2016,"type":"专著","section":"s2","topic":"水脉","status":"待核原件"},
+    {"id":"P01","title":"广州市城中村改造条例","author":null,"year":null,"type":"法规","section":"s3","topic":"村脉","status":"待核原件"},
+    {"id":"P02","title":"关于在城乡建设中加强历史文化保护传承的意见","author":"中共中央办公厅、国务院办公厅","year":2021,"type":"政策","section":"s4","topic":"文脉","status":"待核原件"}
+  ],
+  "datasets": [
+    {
+      "id":"GZ-GEO","title":"广州地貌主轴沿线地质遗迹区","source":"W01","section":"s1","locator":"图 1","period":null,
+      "definition":"按保护级别统计遗迹区，区别于遗迹点。仅核对母本图示，调查基期未确认，未复核主管部门名录。","unit":"区",
+      "rows":[{"level":"国家级","count":2},{"level":"省级","count":7},{"level":"市级","count":45}]
+    }
+  ]
+}
