@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六脉城市研究院 · 城脉千年</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap"><a href="../">← 城脉千年</a><a href="#library">文献检索　⌕</a></div></header>
+<section class="hero"><svg viewBox="0 0 660 300" aria-hidden="true"></svg>
+<div class="wrap"><small>GUANGZHOU　 /　 URBAN STUDIES</small>
+<h1>六脉城市研究院</h1>
+<p>地脉为骨，水脉为筋，村脉为腑，<br>文脉为质，商脉为血，精脉为魂。</p>
+<a href="../liuMai.html">王德文《把脉城市 有机更新》 ↗</a></div></section>
+<div class="wrap layout">
+<nav aria-label="研究目录"></nav>
+<main>
+<section id="theory"><h2>原创理论</h2>
+<p>王德文从广州的山水、聚落与人文活动出发，追问每一脉怎样落实到土地供应。点击各章查看用地建议摘要。</p>
+<div id="chapters"></div>
+<blockquote>从存量里面求增量，增量里面求质量</blockquote>
+<p>存量更新考察就业、公共空间、保护和修复的实际增量。新增供地把品质标准写入出让条件，并与税收核算衔接。<a href="../liuMai.html#end">阅读结语 ↗</a></p></section>
+<section id="data"><h2>城市数据</h2><div id="charts"></div></section>
+<section id="library"><h2>文献综述</h2>
+<p>母本从地质调查与水系变迁讨论建设边界，再从村民意愿与历史建筑名录讨论更新程序。两类材料分别回答哪里可以建设、决策前要查清什么。以下按母本引文编目，待核条目仅作查找线索。</p>
+<input type="search" placeholder="检索题名、作者、年份或脉络" aria-label="文献检索">
+<select aria-label="核验状态"><option value="">全部状态</option><option>已核母本</option><option>待核原件</option></select>
+<p id="count" role="status"></p><div id="results"></div></section>
+<section id="world"><h2>国际比较</h2><h3>广州与威尼斯，如何比较两座水城？</h3>
+<p><a href="../liuMai.html#s2">水脉 2.1</a> 区分广州的河口港城与威尼斯的潟湖岛城。建城先后无法解释两地居民如何接近水岸。</p>
+<p>拟选取面积相近的历史街区，统一地图年份与步行开放时段，分别记录码头、桥头和公共步道。分开报告步行与乘船可达范围，缺少通行权资料的岸段标为未知。</p></section>
+<section id="island"><h2>海珠岛研究</h2><h3>从琶洲展馆到珠江岸边</h3>
+<p>拟沿展馆出口至滨水步道逐段踏查，检验会展商脉与公共岸线能否连通。按前、后航道分组，记录起止点、长度、开放时间和绕行原因，分别复查展期与非展期。</p>
+<p>将现场记录与公开规划图逐段比对，区分永久阻隔与临时管制。未完成核验前不推算全岛比例。<a href="#lab">试算岸线可达率 →</a></p></section>
+<section id="youth"><h2>青年与城市</h2><h3>下班以后，社区还有哪些地方可去？</h3>
+<p>拟结合村脉与商脉，比较城中村和相邻社区青年租户步行可达的公共文化设施。先约定年龄范围与步行时限，再核对工作日晚间开放时间及费用。</p>
+<p>访谈须取得同意，仅汇总匿名的耗时分组与使用障碍。区分设施缺失、闭馆和费用限制，记录未回应情况，避免从便利样本推断全市青年需求。</p></section>
+<section id="lab"><h2>数学实验室</h2><h3>岸线公共可达率</h3>
+<p>依据<a href="../liuMai.html#s2">水脉 2.3</a> 提出的指标设计试算。固定岸线边界与开放时段，对可供公众步行到达的岸段去重。输入假设值，仅用于情景模拟。</p>
+<form>
+<label>岸线总长 L（米）<input type="number" min="0" step="any" required></label>
+<label>可达长度 A（米）<input type="number" min="0" step="any" required></label>
+<output>R = A / L × 100%</output><progress max="100" value="0" aria-label="可达率"></progress>
+<button type="reset">清空</button></form></section>
+<section id="archive"><h2>研究成果</h2>
+<h3><a href="../liuMai.html">王德文 · 把脉城市 有机更新 ↗</a></h3>
+<p>原创理论母本。国际比较、海珠岛和青年专题目前均为研究方案。</p>
+<h3>个人研究进度</h3><p>勾选仅保存在当前浏览器，不改变公开研究状态。</p>
+<div id="tasks"></div><p id="saved" role="status"></p>
+<h3>版本归档</h3><p id="version"></p>
+<a href="catalog.json" download>下载研究目录 JSON ↓</a>　<a href="README.md">数据字典与核验流程</a>
+</section>
+</main></div>
+<script src="app.js"></script>
+</html>
